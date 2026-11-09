@@ -158,7 +158,17 @@ observability 接入 agent 后，性能验收从散文变为可查询指标。�
 ### M. Harness 组件生命周期与三源印证（2026-11-02，来自 Anthropic managed-agents 重写版）
 "harness 不缩小只移动"原则的第三个独立来源 + 首个完整生命周期实证：harnesses encode assumptions about what the model can't do → 假设随模型进步过时 → 组件变 dead weight → 应移除。实证案例（context anxiety）：Sonnet 4.5 在感知上下文将尽时提前收尾任务 → 当时加 context resets 对策 → Opus 4.5 上该行为消失，resets 成死重。三源：Addy（harnesses don't shrink they move）/ Anthropic long-running-apps / Anthropic managed-agents 重写版（2026-10-30）。治理机制：harness 组件应带"存在理由"元数据（编码哪条假设），模型升级时逐条质询——加法靠 Ratchet，减法靠配置审计节奏（Addy audit-your-agent-files）。
 
+### N. 记忆工程三定律（2026-11-09，来自 Anthropic《The components of agent memory》）
+
+首个跨会话知识沉淀层的系统性工程化：
+
+1. **只记环境不可重导出的知识**：可随时从环境重读的状态记进记忆是负资产（持续过时 + 梳理开销），实证：413 文件只拿 1 徽章 vs 9 文件拿 4 徽章（Pokémon 实验）；记忆条目应自带证据链（规则 + 如何得知为真），与 Ratchet 同构
+2. **注入层最小化**：注入消耗 token + 错误注入全局污染（错误笔记被带进每一个会话）+ 加载≠遵循；Claude Code auto memory 只注入 MEMORY.md 前 200 行/25KB 索引头，与 OpenAI "目录非百科"、HumanLayer "< 60 行" 三方收敛
+3. **Dreaming = 记忆的 doc-gardening**：离线用 transcript 作 ground truth 修错笔记/建 wiki/上浮/补洞；错误记忆会自我强化（agent 用错误记忆解释新观察，Mt. Moon 案例 3 次循环未脱困），离线校验是在线消费可信的前提
+
+附：记忆层并发写冲突（多 agent 写共享表互相覆盖→单写者+独立页+逐字引用，72%→100%）与 worktree 隔离同构；记忆表示超过源数据体积时即 Borges 失效模式（地图与帝国一样大 = 零抽象）。steering 粒度随模型升级放粗：强模型给 salience 自由优于固定规则（"record only failures" 反而削弱增益）。
+
 ---
 
-*最后更新：2026-11-02*
+*最后更新：2026-11-09*
 *来源：OpenAI Harness Engineering + Anthropic Engineering + Addy Osmani Agent/Loop Engineering*

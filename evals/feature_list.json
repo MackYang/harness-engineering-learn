@@ -1118,5 +1118,53 @@
     ],
     "passes": false,
     "priority": "P3"
+  },
+  {
+    "id": "FEAT-081",
+    "category": "context",
+    "description": "Memory holds only knowledge not re-derivable from environment: session-readable state stays in environment; memory notes carry evidence chains (rule + how it was verified), following Anthropic agent-memory findings",
+    "steps": [
+      "Identify state the agent can re-read from environment each turn",
+      "Verify memory notes record rules with evidence, not raw state dumps",
+      "Check memory folder size stays bounded (no state-archive sprawl)"
+    ],
+    "passes": false,
+    "priority": "P1"
+  },
+  {
+    "id": "FEAT-082",
+    "category": "context",
+    "description": "Injected memory layer stays minimal and curated: harness preloads only a small index header (Claude Code: first 200 lines / 25KB of MEMORY.md); wrong notes never reach the injected layer",
+    "steps": [
+      "Verify injected layer size is capped and acts as an index",
+      "Verify a validation gate exists before a note is promoted into injection",
+      "Confirm longer instruction files are split, not grown (adherence decays with length)"
+    ],
+    "passes": false,
+    "priority": "P1"
+  },
+  {
+    "id": "FEAT-083",
+    "category": "maintenance",
+    "description": "Dreaming loop validates memory against transcripts offline: session transcripts serve as ground truth to catch self-reinforcing wrong notes and repair them before later sessions trust them",
+    "steps": [
+      "Verify a periodic offline job cross-checks memory notes against raw transcripts",
+      "Verify corrected notes are rewritten, not appended (no contradiction stacking)",
+      "Verify dreaming can also build representations (wiki/index) and fill cross-session gaps"
+    ],
+    "passes": false,
+    "priority": "P2"
+  },
+  {
+    "id": "FEAT-084",
+    "category": "automation",
+    "description": "Concurrent memory writes are conflict-free: shared tables written by multiple agents are replaced by single-writer per-object pages with verbatim quotes (72%→100% retrieval fix from Anthropic LAB experiment)",
+    "steps": [
+      "Detect shared mutable memory structures written by multiple agents",
+      "Refactor to one-writer-per-page with verbatim quotes instead of merged summaries",
+      "Verify no agent overwrites another agent's memory content"
+    ],
+    "passes": false,
+    "priority": "P2"
   }
 ]

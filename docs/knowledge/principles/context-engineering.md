@@ -43,6 +43,21 @@
 - Google Docs、Slack 讨论、人脑中的知识 — 不在仓库里就不算数
 - 所有知识必须版本化并放在仓库中
 
+### 6. 记忆分层与 Dreaming（2026-11-09，来自 Anthropic《The components of agent memory》）
+
+Anthropic 2026-11-06 发布的 agent 记忆系统文章，为上下文工程补上了"跨会话知识沉淀"层：
+
+- **记忆的边界**：memory = 从经验获得、跨会话保留、存为可读上下文的知识；排除权重变更 / in-context learning / compaction
+- **只记环境不可重导出的知识**：屏幕每回合可读的状态记进记忆是冗余且持续过时；策略、计划、已测试规则不写下就消失。Pokémon 实证：无差别记录（413 文件）只拿 1 枚徽章，选择性记录（9 文件 + global.md 仪表盘）拿 4 枚；minimal state + 持续重写可通关
+- **记忆即预测**：写下规则 = 预测模式再现；成熟记忆条目自带证据链（规则 + 如何得知规则为真），与 Ratchet 原则同构
+- **Dreaming（离线整理）**：利用交互间空闲算力反思 session transcript，修错笔记、构建表示（wiki）、上浮高价值笔记、跨会话补洞。transcript 是记忆校验的 ground truth；错误记忆不仅传播还会自我强化
+- **注入层纪律**：注入消耗 token、错误注入全局污染、加载≠遵循（指令越长遵循度越低）。Claude Code auto memory 每会话只注入 MEMORY.md 前 200 行 / 25KB 作索引头——与 "AGENTS.md < 60 行"、"目录非百科" 三方收敛
+- **记忆并发写冲突**：多 agent 写同一共享表互相覆盖 → 信息销毁（72%→100% 的修复：单写者 + 每对象独立页 + 逐字引用）；与 worktree 隔离同构
+- **Borges 失效模式**：wiki 比源文档还大 = "抽象了个寂寞"——记忆表示的价值在压缩比不在覆盖度
+- **Steering 粒度随模型升级放粗**：对强模型说"记忆为什么存在"比规定"记什么"更有效（"record only failures" 反而削弱表现）
+
+> 详读：`sources/anthropic-agent-memory-components-2026-11-09.md`
+
 ## 实践建议
 
 - 使用 JSON 而非 Markdown 存储结构化状态（模型更不容易篡改）
@@ -52,4 +67,4 @@
 
 ---
 
-*最后更新：2026-06-04*
+*最后更新：2026-11-09*
