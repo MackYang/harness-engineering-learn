@@ -15,6 +15,18 @@
 
 ## 最近变更
 
+### 2026-12-08（周度学习，间隔 4 周补学）
+- **cron 三周缺跑（11-16/23/30）导致本次累计 4 周增量**，恰好落在笔记预定的 12 月细读窗口内
+- **Anthropic 本月三大收获（全为实新内容）**：
+  1. 新文章《Migrating our Messages API to Rust》（11-25）深读：generator-verifier gap 翻转（验证成新瓶颈）、shadowing + checkpoint/fingerprint 隐私保持差异记录、inner/outer/memory 三层验证循环、Ship of Theseus 隐喻、四大教训（验证信号设计 + 循环简单随模型扩展）；关键数据：测试通过 98% 但生产仅 1/4 匹配、CPU -70%/TTFT -20%、100+ 削弱断言
+  2. 旧文实质重写捕获：writing-tools-for-agents（2025-09-11 → upd 11-29）标题加 "— with agents"，工具层 harness 方法论（工具=契约、affordance、评估闭环、五原则、SWE-bench SOTA 靠描述打磨）
+  3. 新文章《Building strong safety evaluations》（11-13）深读：评估科学化（construct validity/grader 校准清单/preregistration/不确定性报告），与 eval-patterns 合并升级
+- **索引提取法升级 v3**：页面结构再次变更（/engineering/ → /research/，readability 抓空，v2 正则失效），改按 _id 记录块提取 publishedOn/_updatedAt；发现 claude-code-best-practices 与 multi-agent-research-system 从 DOM 消失（判定展示层变化非下架）
+- **三大稳定源 12 月细读**（连续十七/十八周无正文变化）：OpenAI 挖出 2 个遗漏细节（缺能力两问式框架 legible & enforceable / emoji preferences 文化快照），Addy harness 挖出 2 个（Ten focused tools 工具菜单纪律 / MCP 注入面 before-you've-typed 时序），全部补入 golden-rules.md 细节 O
+- eval-patterns.md 新增第 8 节（评估科学化清单）；新增 FEAT-085~088（共 88 个 feature）
+- 新增 5 篇学习笔记（sources/*2026-12-08.md，含 weekly-cross-review 综合视角）；知识库 README 导航同步
+- 运维教训：周更策略的前提是核对真的每周发生，缺跑时提取法知识会断层；Antique 专文连续第八周未发
+
 ### 2026-11-02（周度学习）
 - **首次捕获 Anthropic 文章重写事件**：无新文章（Scion 仍最新，Antique 连续第三周未发），但 managed-agents 于 **10-30 被系统性重写**（`_updatedAt` 2026-10-30T15:51:07Z）——索引快照升级 v2（含 `_updatedAt`），此前仅 diff 标题列表将完全漏掉
 - **重写版深读**：新增 assumptions-go-stale 主旨框架 + context-anxiety 生命周期实证（Sonnet 4.5 提前收尾→context resets 对策→Opus 4.5 上变 dead weight）+ meta-harness 主旨显式化 + 攻击链放大机制（拿到 token 可 spawn 无限会话）

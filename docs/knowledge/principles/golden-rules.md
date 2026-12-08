@@ -168,7 +168,14 @@ observability 接入 agent 后，性能验收从散文变为可查询指标。�
 
 附：记忆层并发写冲突（多 agent 写共享表互相覆盖→单写者+独立页+逐字引用，72%→100%）与 worktree 隔离同构；记忆表示超过源数据体积时即 Borges 失效模式（地图与帝国一样大 = 零抽象）。steering 粒度随模型升级放粗：强模型给 salience 自由优于固定规则（"record only failures" 反而削弱增益）。
 
+### O. 2026-12-08 细读补录（4 项，跨 4 周窗口）
+
+1. **缺能力两问式反思框架**（OpenAI）：agent 卡住时工程师的标准动作是问两个问题——"what capability is missing" + "how do we make it both **legible and enforceable** for the agent"。前者定位缺口，后者给出补法判据：只补"对 agent 可读且可机械执行"的能力，不补散文式说明。是黄金原则 3（约束而非微观管理）的操作化问法。
+2. **上下文注入包含团队文化细节**（OpenAI）：给 agent 的 onboarding 上下文"product principles, engineering norms, and team culture (emoji preferences included)"——连表情偏好都在内。agent 上下文 = 团队文化的完整快照，不是技术规范的子集。
+3. **工具菜单同构纪律**（Addy，经 Anthropic tools-for-agents 重写文印证）："Ten focused tools outperform fifty overlapping ones because the model can hold the menu in its head"——AGENTS.md keep-it-short 的工具侧对偶：每个工具的名字/描述/参数 schema 每次请求都印进 prompt，十个专注工具胜过五十个重叠工具。
+4. **MCP 注入面的时序特征**（Addy）："any MCP server you install is trusted text the model will read... prompt-inject your agent **before you've typed anything**"——工具描述是预置注入面，风险在会话开始前即生效；安装第三方 MCP = 信任其全部工具描述文本。
+
 ---
 
-*最后更新：2026-11-09*
+*最后更新：2026-12-08*
 *来源：OpenAI Harness Engineering + Anthropic Engineering + Addy Osmani Agent/Loop Engineering*

@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-09",
+  "date": "2026-12-08",
   "source": "local",
   "dora": {
     "lead_time": "pending_remote_pr_data",
@@ -18,6 +18,6 @@
     "manual_rework_rate": "pending_task_data"
   },
   "telemetry": {
-    "git_commits": 41
+    "git_commits": 42
   }
 }

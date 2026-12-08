@@ -70,6 +70,21 @@ Planner → Generator → Evaluator → Generator → ...
 | Craft | 排版层级、间距、色彩一致性 |
 | Functionality | 用户能否理解并完成操作 |
 
+## 8. 评估科学化清单（2026-12-08，来自 Anthropic《Building strong safety evaluations》）
+
+从心理学可重复性危机改革中借来的方法论，适用于任何 agent 评估（不只安全领域）：
+
+| 概念 | 要点 | harness 落地 |
+|------|------|-------------|
+| Construct validity（构念效度） | 先问"测的到底是什么"——最直观的指标常是错的构念（如 refusal 率 ≠ 安全；测试通过率 ≠ 功能正确） | feature_list 的 passes 判据要能反驳"测试被改松"的情形 |
+| Grader 校准 | 原子二元判据优于单一总分；fail loudly（grader 坏掉的 item 标记剔除而非无声打分）；换模型重评 grader；人类盲评一致率对齐"专家彼此一致率" | multi_grader.sh 的 model grader 引入：换模重评 + 与代码评分器交叉验证 |
+| Preregistration（预注册） | 看数据前写定主指标/比较对象/切片/阈值；偏离需声明 | 索引快照的"下周盯防"清单就是轻量预注册 |
+| 样本量与不确定性 | 复杂多轮 100 条起步、简单单轮 1000 条；报告置信区间（可超 ±10pp）；配对比较提高检出力 | 通过率类 feature 的判定次数下限；差异报告附区间 |
+| 饱和管理 | 指标长期 94-98% 即饱和，降级为回归检查；加难要在保持构念前提下（更长 horizon/更含蓄），不加 trick 题 | 通过率 100% 的 feature 检查其 steps 是否已欠规范 |
+| 配置即结果 | 不报告配置（系统提示/工具/grader 版本）的分数不可比；实测同一模型不同配置差 34pp | evals/results.json 记录 scorer 版本与运行配置 |
+
+**如果只做三件事**（原文收尾）：写下构念 → 用人类判断校准 grader → 报告不确定性。
+
 ## 实践建议
 
 - Feature list 用 JSON（模型更不容易篡改）
@@ -79,4 +94,4 @@ Planner → Generator → Evaluator → Generator → ...
 
 ---
 
-*最后更新：2026-06-04*
+*最后更新：2026-12-08*

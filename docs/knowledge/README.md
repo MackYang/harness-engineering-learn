@@ -64,6 +64,20 @@ docs/knowledge/
 → 读 `sources/anthropic-agent-memory-components-2026-11-09.md`（memory notes + dreaming + wiki；记忆即预测、salience 判断、注入层 200 行/25KB 纪律）
 → 原则速查：`principles/context-engineering.md` 第 6 节 + `principles/golden-rules.md` 补充细节 N
 
+### 我想了解生产系统迁移的验证设计（三层循环 + 生产即 oracle）
+→ 读 `sources/anthropic-migrating-api-to-rust-2026-12-08.md`（generator-verifier gap 翻转、shadowing + checkpoint/fingerprint、inner/outer/memory 循环、Ship of Theseus）
+→ 原则速查：`principles/golden-rules.md` 补充细节 O
+
+### 我想了解为 agent 设计工具（工具层 harness 方法论）
+→ 读 `sources/anthropic-writing-tools-for-agents-rewrite-2026-12-08.md`（工具=确定性与非确定性系统间的契约、affordance、评估闭环与 agent 协作改工具、五条设计原则）
+
+### 我想了解评估科学化（构念效度 / grader 校准 / 预注册）
+→ 读 `sources/anthropic-safety-evaluations-2026-12-08.md`（construct validity、grader 校准清单、preregistration、不确定性报告）
+→ 模式速查：`patterns/eval-patterns.md` 第 8 节
+
+### 我想要单周综合视角
+→ 读 `sources/weekly-cross-review-2026-12-08.md`（三大稳定源本月细读 + 跨来源综合：验证第一主题 / 工具层前线 / 评估科学化）
+
 ### 我想认知风险管理
 → 读 `docs/org/cognitive-risks.md`（验证责任、理解力萎缩、认知投降）
 
@@ -73,7 +87,7 @@ docs/knowledge/
 |------|------|----------|
 | OpenAI Harness Engineering | https://openai.com/index/harness-engineering/ | `principles/golden-rules.md` |
 | Anthropic Building Effective Agents | https://www.anthropic.com/engineering/building-effective-agents | `patterns/agent-workflows.md` |
-| Anthropic Harness Design 系列 | https://www.anthropic.com/engineering/ | `sources/`；完整文章索引快照（v2 含 _updatedAt 重写检测）：`anthropic-engineering-index-snapshot-2026-11-09.md`（每周 diff 对比基线） |
+| Anthropic Harness Design 系列 | https://www.anthropic.com/engineering/ | `sources/`；完整文章索引快照（v3，页面改版后新提取法，含 publishedOn+_updatedAt）：`anthropic-engineering-index-snapshot-2026-12-08.md`（每周 diff 对比基线） |
 | Addy Osmani Agent Harness Engineering | https://addyosmani.com/blog/agent-harness-engineering/ | `sources/addy-agent-harness-engineering-2026-06-26.md` |
 | Addy Osmani Loop Engineering | https://addyosmani.com/blog/loop-engineering/ | `sources/addy-loop-engineering-2026-06-07.md` |
 | Böckeler 用户侧综述（补充参考） | https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html | `sources/boeckeler-harness-engineering-2026-09-21.md` |

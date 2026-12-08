@@ -1166,5 +1166,57 @@
     ],
     "passes": false,
     "priority": "P2"
+  },
+  {
+    "id": "FEAT-085",
+    "category": "verification-loop",
+    "description": "Shadow verification for live-system changes: when rewriting a live system, run old and new implementations on shared traffic, record only the shape of each difference (location + fingerprint), group by fingerprint, and dispatch agents per new fingerprint kind - never diff raw user data",
+    "steps": [
+      "Agent identifies a change that cannot be fully verified by the existing test suite",
+      "A shadow comparison harness records difference shapes (step/piece + position + length delta) without reading user content",
+      "Differences are grouped into fingerprints and only new kinds trigger agent triage",
+      "A fix is accepted only when its fingerprint disappears on production-shaped traffic"
+    ],
+    "passes": false,
+    "priority": "P2"
+  },
+  {
+    "id": "FEAT-086",
+    "category": "verification-loop",
+    "description": "Three-band verification loops (inner/outer/memory): fast sandbox loop for hypothesis testing in seconds, slow production-shaped loop as the gate, and a prose memory loop that turns review rejections and agent lessons into rules and permanent checks (tests/lints/merge gates)",
+    "steps": [
+      "Inner loop: agent reproduces a recorded difference with self-written fixtures and fixes it with a test that fails on old code and passes on new",
+      "Outer loop: verified fixes are re-checked against production-shaped traffic; regressed fingerprints bounce back to inner loop",
+      "Memory loop: rejected shortcuts and recurring review comments are saved as rules (CLAUDE.md) and, where possible, encoded as permanent checks",
+      "Human review sits at the seam between inner and outer loops, not on every attempt"
+    ],
+    "passes": false,
+    "priority": "P1"
+  },
+  {
+    "id": "FEAT-087",
+    "category": "tool-design",
+    "description": "Tools are evaluated-and-improved with agents: evaluation tasks grounded in real scenarios with verifiable outcomes, agents run with reasoning output, transcripts are fed back to refactor tool descriptions and implementations, with a held-out set to prevent overfitting",
+    "steps": [
+      "Each tool has an evaluation task set grounded in real workflows (not sandbox-trivial) with verifiable outcomes",
+      "Tool-call metrics (count, duration, tokens, errors) are collected and reviewed for consolidation opportunities",
+      "Transcripts are periodically fed to an agent to refactor tool descriptions/schemas for self-consistency",
+      "A held-out task set validates that improvements generalize beyond the tuning set"
+    ],
+    "passes": false,
+    "priority": "P2"
+  },
+  {
+    "id": "FEAT-088",
+    "category": "eval",
+    "description": "Evaluation hygiene: construct validity, grader calibration, and preregistration - every automated check states what it actually measures, graders fail loudly and are cross-validated, and pass criteria are written down before results are seen",
+    "steps": [
+      "Each eval/check documents its construct (what it claims to measure vs what it actually measures)",
+      "Model-based graders use atomic binary criteria, fail loudly on parse errors, and are re-run with a different model/rubric on samples",
+      "Pass thresholds and comparison slices are written down before running (preregistration); deviations are declared",
+      "Saturated checks (consistently ~100%) are downgraded to regression checks and replaced with harder same-construct evals"
+    ],
+    "passes": false,
+    "priority": "P2"
   }
 ]
